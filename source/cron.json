@@ -1,0 +1,8 @@
+[
+  {
+    "name": "publish-scheduled-articles",
+    "cron": "*/5 * * * *",
+    "handler": "publishScheduledHandler",
+    "timezone": "Africa/Accra"
+  }
+]

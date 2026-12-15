@@ -1,0 +1,111 @@
+[
+  {
+    "name": "Administrator sign-in and secure newsroom access",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "AppDeploy authentication redirect",
+      "server-side administrator email allowlist",
+      "anonymous denial",
+      "protected editorial dashboard"
+    ],
+    "description": "Confirms that an unauthenticated visitor is asked to sign in and only an approved administrator can load editorial records.",
+    "steps": [
+      "Open the direct admin URL ending in #admin while signed out",
+      "Confirm the secure sign-in screen appears",
+      "Sign in with an authorised administrator account",
+      "Confirm the stories and categories load in the newsroom"
+    ],
+    "expected": "Unauthorised visitors cannot read editorial data; an approved administrator sees the newsroom after authentication is restored."
+  },
+  {
+    "name": "Create, edit, search and publish a story with full-length slug and rich media",
+    "viewport": "desktop",
+    "covers": [
+      "article create/read/update/delete",
+      "full title-derived slug generation without truncation",
+      "unique slug suffixing",
+      "database physical ID mapping",
+      "featured and inline image upload",
+      "Blogger-style rich text formatting",
+      "published rich text rendering",
+      "existing and new HTML normalization",
+      "homepage feed and SEO metadata",
+      "database persistence"
+    ],
+    "description": "Verifies complete story slugs, durable editorial changes, media handling and safe rich-text output.",
+    "steps": [
+      "Sign in as an authorised administrator",
+      "Create a story with a headline whose slug exceeds 100 characters and upload a featured image",
+      "Save and confirm the complete headline-derived slug is retained",
+      "Create another story with the same headline and confirm it receives a unique suffix",
+      "Edit and publish the first story with formatted body content and an inline image",
+      "Open the public story and refresh the page"
+    ],
+    "expected": "The first story keeps its full slug, the second receives a unique suffix, and published content and images remain available after refresh."
+  },
+  {
+    "name": "Schedule stories and manage editorial categories",
+    "viewport": "desktop",
+    "covers": [
+      "scheduled article state",
+      "scheduled publishing cron pagination",
+      "Africa/Accra timezone",
+      "category create/delete",
+      "built-in category protection"
+    ],
+    "description": "Checks scheduled stories remain private before their time and the publishing worker advances through database pages.",
+    "steps": [
+      "Create a story with a future publication date and scheduled status",
+      "Confirm it appears in the Scheduled filter",
+      "Confirm the schedule is displayed in Ghana local time",
+      "Create a new editorial category",
+      "Attempt to remove a built-in category"
+    ],
+    "expected": "Future stories remain private until due; the cron worker checks paginated records and categories behave as expected."
+  },
+  {
+    "name": "Open direct article URLs, refresh, and follow breadcrumbs",
+    "viewport": "desktop",
+    "covers": [
+      "SPA fallback for category and article paths",
+      "direct article URL access",
+      "article refresh and external shared links",
+      "exact-first slug lookup",
+      "unique prefix fallback",
+      "ambiguous prefix rejection",
+      "Article Not Found empty state",
+      "clickable Home Category and Title breadcrumbs",
+      "canonical URL preservation",
+      "existing long slugs remain resolvable"
+    ],
+    "description": "Verifies the category-prefixed URL remains stable and every valid or invalid article route produces a useful visible result.",
+    "steps": [
+      "Paste a published article URL in the format /category/article-slug into the browser address bar",
+      "Confirm the story opens and refresh the page",
+      "Open the same URL in a new tab as an externally shared link",
+      "Use Home and Category breadcrumbs to navigate to their destinations",
+      "Click the Title breadcrumb and confirm it points to the current article URL",
+      "Open an invalid article slug"
+    ],
+    "expected": "Valid direct links and refreshes load the correct story; breadcrumbs work; invalid URLs show Article Not Found with a visible homepage button."
+  },
+  {
+    "name": "Validate editorial input and use the newsroom on mobile",
+    "viewport": "mobile",
+    "covers": [
+      "required headline and category validation",
+      "image file type and size validation",
+      "delete confirmation",
+      "responsive mobile editorial dashboard"
+    ],
+    "description": "Verifies invalid uploads and editorial changes are rejected safely and the editor remains usable on mobile.",
+    "steps": [
+      "Open the newsroom at a mobile viewport",
+      "Open the story editor and submit without a headline",
+      "Try uploading an unsupported file or image larger than 6 MB",
+      "Delete a draft and cancel the confirmation, then confirm deletion"
+    ],
+    "expected": "Invalid records and uploads show a clear error, cancelling deletion preserves the draft, and confirmed deletion removes it."
+  }
+]
